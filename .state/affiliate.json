@@ -1,0 +1,36 @@
+{
+  "projekt": "renewed_radar",
+  "architektur": "Static HTML Site auf Ionos SFTP. Pipeline: ASIN → SEO → Content → Deploy.",
+  "tech_stack": [
+    "Python",
+    "Ollama qwen2.5:14b",
+    "Unsplash API",
+    "Ionos SFTP"
+  ],
+  "implementierte_features": [
+    "38 Produktseiten live",
+    "6 Kategorien (Laptop, Smartphone, Tablet, Audio, Wearables, Smart Home)",
+    "Refurbished Guide Seite (/refurbished/)",
+    "Gebraucht-kaufen-Block auf allen 34+ Produktseiten",
+    "3 dedizierte Refurbished-Produktseiten (Laptop, Smartphone, Tablet)",
+    "Homepage Refurbished Deals Banner",
+    "Refurbished Nav-Link in allen Templates",
+    "Sitemap mit /refurbished/ URL",
+    "FLUX.1-schnell Bilder (HuggingFace)"
+  ],
+  "offene_features": [],
+  "bekannte_probleme": [],
+  "entscheidungen": [],
+  "letzte_aenderungen": [
+    "2026-04-10: Refurbished Guide Seite erstellt + deployed",
+    "2026-04-10: Gebraucht-Block in alle 34 Produktseiten injiziert",
+    "2026-04-10: 3 dedizierte Refurbished-Seiten (MacBook/iPhone/iPad)",
+    "2026-04-10: Homepage Refurbished Banner + Nav-Link",
+    "2026-04-10: content_generator.py: refurbished Kategorie-Hint",
+    "2026-04-10: sftp_deploy.py: refurbished → /renewedradar/refurbished/"
+  ],
+  "letzte_session": "2026-04-10",
+  "naechster_chunk": "Google Analytics, PA-API nach 3 Sales",
+  "gesamt_fortschritt": 92,
+  "ordnerstruktur": {}
+}

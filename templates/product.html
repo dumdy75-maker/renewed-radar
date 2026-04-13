@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>__PAGE_TITLE__</title>
+<meta name="description" content="__META_DESCRIPTION__"/>
+<meta name="keywords" content="__KEYWORDS__"/>
+<link rel="canonical" href="__CANONICAL_URL__"/>
+<!-- Open Graph -->
+<meta property="og:type" content="product"/>
+<meta property="og:title" content="__PAGE_TITLE__"/>
+<meta property="og:description" content="__META_DESCRIPTION__"/>
+<meta property="og:url" content="__CANONICAL_URL__"/>
+<meta property="og:site_name" content="__SITE_NAME__"/>
+<meta property="og:image" content="__IMAGE_URL__"/>
+<!-- Schema.org -->
+<script type="application/ld+json">__SCHEMA_JSON__</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="__FONTS_URL__" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: __TAILWIND_COLORS__,
+        borderRadius: { "DEFAULT": "0.25rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+        fontFamily: __TAILWIND_FONTS__
+      }
+    }
+  }
+</script>
+<style>
+  :root { --cta-glow-color: __CTA_GLOW__; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  .cta-glow:hover { box-shadow: 0 0 20px var(--cta-glow-color); }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .faq-icon { transform: rotate(45deg); }
+  .faq-icon { transition: transform 0.2s ease; }
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+
+<!-- Nav -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl transition-all duration-300 border-b border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-8 flex justify-between items-center h-20">
+  <div class="flex items-center gap-12">
+    <a class="flex items-center gap-3 text-xl font-bold tracking-tight text-primary font-headline group" href="/">
+      <div class="relative w-8 h-8 flex items-center justify-center">
+        <div class="absolute inset-0 border-2 border-primary/20 rounded-full"></div>
+        <div class="absolute inset-1.5 border-2 border-primary/40 rounded-full animate-pulse"></div>
+        <div class="w-2 h-2 bg-primary rounded-full"></div>
+        <div class="absolute -top-1 -right-1 w-2 h-2 bg-primary-fixed-dim rounded-full"></div>
+      </div>
+      <span>__SITE_NAME__</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="text-zinc-500 font-medium hover:text-primary font-label text-sm tracking-wide transition-all duration-300" href="/kategorie/laptop">Laptops</a>
+      <a class="text-zinc-500 font-medium hover:text-primary font-label text-sm tracking-wide transition-all duration-300" href="/kategorie/smartphone">Smartphones</a>
+      <a class="text-zinc-500 font-medium hover:text-primary font-label text-sm tracking-wide transition-all duration-300" href="/kategorie/audio">Audio</a>
+      <a class="text-zinc-500 font-medium hover:text-primary font-label text-sm tracking-wide transition-all duration-300" href="/kategorie/wearables">Wearables</a>
+      <a class="font-semibold font-label text-sm tracking-wide transition-all duration-300 text-primary hover:opacity-80" href="/refurbished/">Refurbished</a>
+    </div>
+  </div>
+  <!-- Suchleiste -->
+  <div class="flex items-center gap-4">
+    <form action="/suche" method="get" class="relative hidden md:flex items-center" id="search-form" onsubmit="return doSearch(event)">
+      <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none">search</span>
+      <input type="text" name="q" id="search-input" placeholder="Produkt oder Kategorie suchen…"
+             class="pl-10 pr-4 py-2 text-sm bg-surface-container-low rounded-full border border-outline-variant/30 focus:outline-none focus:border-primary/50 focus:bg-white w-56 transition-all duration-300 focus:w-72 font-label"
+             autocomplete="off"/>
+    </form>
+    <a href="/" class="text-xs text-on-surface-variant font-label tracking-wider uppercase hidden md:block hover:text-primary transition-colors">← Startseite</a>
+  </div>
+</div>
+</nav>
+<script>
+const SEARCH_INDEX = [
+  {q:["laptop","notebook","macbook","thinkpad","lenovo","dell","hp laptop"], url:"/kategorie/laptop/"},
+  {q:["smartphone","handy","iphone","samsung","pixel","android","galaxy"], url:"/kategorie/smartphone/"},
+  {q:["tablet","ipad","samsung tab","surface"], url:"/kategorie/tablet/"},
+  {q:["audio","kopfhörer","headphones","sony","bose","airpods","earbuds"], url:"/kategorie/audio/"},
+  {q:["wearables","smartwatch","apple watch","fitbit","garmin"], url:"/kategorie/wearables/"},
+];
+function doSearch(e) {
+  e.preventDefault();
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  if (!q) return false;
+  for (const entry of SEARCH_INDEX) {
+    if (entry.q.some(kw => q.includes(kw) || kw.includes(q))) {
+      window.location.href = entry.url;
+      return false;
+    }
+  }
+  window.location.href = "/?suche=" + encodeURIComponent(q);
+  return false;
+}
+</script>
+
+<main class="pt-20">
+
+<!-- Breadcrumb -->
+<div class="bg-surface-container-low border-b border-outline-variant/10 px-8 py-3">
+  <div class="max-w-7xl mx-auto flex items-center gap-2 text-sm text-on-surface-variant font-label">
+    <a class="hover:text-primary transition-colors" href="/">__SITE_NAME__</a>
+    <span class="material-symbols-outlined text-base">chevron_right</span>
+    <a class="hover:text-primary transition-colors" href="/kategorie/__CATEGORY_SLUG__">__CATEGORY_NAME__</a>
+    <span class="material-symbols-outlined text-base">chevron_right</span>
+    <span class="text-primary font-medium truncate max-w-xs">__PRODUCT_TITLE_SHORT__</span>
+  </div>
+</div>
+
+<!-- Hero / Product Header -->
+<section class="py-16 px-8 bg-surface">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <!-- Image -->
+      <div class="relative">
+        <div class="bg-surface-container-low rounded-2xl overflow-hidden">
+          <a href="__AFFILIATE_URL__" target="_blank" rel="nofollow noopener sponsored"
+             style="display:block;" id="img-link-__ASIN__">
+            <img
+              alt="__PRODUCT_TITLE__"
+              src="__IMAGE_URL__"
+              style="width:100%; height:320px; object-fit:cover; display:block; cursor:pointer;"
+              referrerpolicy="no-referrer-when-downgrade"
+              onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onerror();}"
+              onerror="document.getElementById('img-link-__ASIN__').style.display='none';document.getElementById('img-fallback-__ASIN__').style.display='flex';"
+            />
+          </a>
+          <div id="img-fallback-__ASIN__" style="display:none; height:320px;"
+               class="items-center justify-center flex-col gap-4 bg-surface-container-low">
+            <a href="__AFFILIATE_URL__" target="_blank" rel="nofollow noopener sponsored"
+               class="flex flex-col items-center gap-4 hover:opacity-80 transition-opacity">
+              <div class="w-28 h-28 rounded-2xl bg-primary-fixed/30 flex items-center justify-center">
+                <span class="material-symbols-outlined text-5xl text-primary opacity-70">__CATEGORY_ICON__</span>
+              </div>
+              <span class="text-xs font-medium text-on-surface-variant text-center px-4">__PRODUCT_TITLE_SHORT__</span>
+            </a>
+          </div>
+          <div class="px-4 py-2 flex items-center justify-between">
+            __IMAGE_ATTRIBUTION__
+            <a href="__AFFILIATE_URL__" target="_blank" rel="nofollow noopener sponsored"
+               class="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm">open_in_new</span>
+              Bei Amazon ansehen
+            </a>
+          </div>
+        </div>
+        <div class="absolute top-4 left-4">
+          <span class="px-4 py-1.5 bg-primary-fixed text-on-primary-fixed text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
+            Generalüberholt
+          </span>
+        </div>
+        <div class="absolute top-4 right-4">
+          <span class="px-3 py-1.5 bg-primary text-on-primary text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
+            ASIN: __ASIN__
+          </span>
+        </div>
+      </div>
+      <!-- Content -->
+      <div>
+        <div class="mb-3">
+          <span class="text-sm font-bold text-on-primary-container tracking-wider uppercase font-label">__CATEGORY_NAME__ · Renewed</span>
+        </div>
+        <h1 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4 leading-tight tracking-tight">__HERO_HEADLINE__</h1>
+        <p class="text-on-surface-variant text-lg leading-relaxed mb-8">__HERO_SUBLINE__</p>
+        <!-- Feature Chips -->
+        <div class="flex flex-wrap gap-2 mb-8">
+          __FEATURE_CHIPS_HTML__
+        </div>
+        <!-- CTA -->
+        <a class="inline-flex items-center gap-3 px-10 py-6 bg-primary text-on-primary rounded-lg font-extrabold text-xl hover:bg-primary-container transition-all duration-300 shadow-xl cta-glow w-full justify-center md:w-auto hover:scale-[1.02]"
+           href="__AFFILIATE_URL__"
+           rel="nofollow noopener sponsored"
+           target="_blank">
+          <span class="material-symbols-outlined text-2xl">shopping_bag</span>
+          __CTA_TEXT__
+        </a>
+        <p class="text-xs text-on-surface-variant/70 mt-1 text-center md:text-left">↗ Öffnet Amazon.de in neuem Tab</p>
+        <p class="text-xs text-on-surface-variant mt-4 leading-relaxed">
+          * Affiliate-Link. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Preise können sich ändern.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Highlights -->
+<section class="py-16 px-8 bg-surface-container-low">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="font-headline text-2xl font-bold text-primary mb-10 tracking-tight">Auf einen Blick</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      __FEATURE_CARDS_HTML__
+    </div>
+  </div>
+</section>
+
+<!-- Main Content / SEO Text -->
+<section class="py-16 px-8 bg-surface">
+  <div class="max-w-4xl mx-auto">
+    <div class="prose-content">
+      __MAIN_TEXT_HTML__
+    </div>
+  </div>
+</section>
+
+<!-- Pros & Cons -->
+<section class="py-16 px-8 bg-surface-container-low">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="font-headline text-2xl font-bold text-primary mb-10 tracking-tight">Vor- und Nachteile</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Pros -->
+      <div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+        <h3 class="font-headline font-bold text-primary mb-6 flex items-center gap-2 text-lg">
+          <span class="material-symbols-outlined text-emerald-600">check_circle</span>
+          Vorteile
+        </h3>
+        <ul class="space-y-4">
+          __PROS_HTML__
+        </ul>
+      </div>
+      <!-- Cons -->
+      <div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+        <h3 class="font-headline font-bold text-zinc-600 mb-6 flex items-center gap-2 text-lg">
+          <span class="material-symbols-outlined text-zinc-400">remove_circle</span>
+          Zu beachten
+        </h3>
+        <ul class="space-y-4">
+          __CONS_HTML__
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-16 px-8 bg-surface">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="font-headline text-2xl font-bold text-primary mb-10 tracking-tight">Häufige Fragen</h2>
+    <div class="space-y-2">
+      __FAQ_HTML__
+    </div>
+  </div>
+</section>
+
+<!-- Verdict + Final CTA -->
+<section class="py-16 px-8 bg-primary">
+  <div class="max-w-4xl mx-auto text-center">
+    <span class="inline-block px-4 py-1 bg-primary-fixed text-on-primary-fixed text-xs font-bold uppercase tracking-widest rounded-full mb-6">Unser Urteil</span>
+    <p class="text-on-primary text-xl leading-relaxed mb-10 max-w-2xl mx-auto">__VERDICT__</p>
+    <a class="inline-flex items-center gap-3 px-12 py-5 bg-primary-fixed text-on-primary-fixed rounded-lg font-bold text-lg hover:bg-white transition-all duration-300 shadow-lg"
+       href="__AFFILIATE_URL__"
+       rel="nofollow noopener sponsored"
+       target="_blank">
+      <span class="material-symbols-outlined">shopping_bag</span>
+      __CTA_TEXT__
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-zinc-900 text-zinc-50">
+  <div class="max-w-7xl mx-auto py-16 px-8">
+    <div class="flex flex-col md:flex-row justify-between items-start gap-10 mb-10 border-b border-zinc-800 pb-10">
+      <div class="flex flex-col gap-4 max-w-sm">
+        <a class="flex items-center gap-2 text-lg font-black text-white font-headline" href="/">
+          <div class="w-6 h-6 flex items-center justify-center border border-white/20 rounded-full relative">
+            <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+            <div class="absolute inset-0.5 border border-white/40 rounded-full"></div>
+          </div>
+          <span>__SITE_NAME__</span>
+        </a>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          * Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Die mit * gekennzeichneten Links sind Affiliate-Links. Preise können sich ändern. Letzte Aktualisierung: __TODAY__. Alle Angaben ohne Gewähr.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-8">
+        <a class="text-zinc-400 hover:text-teal-300 text-sm transition-colors" href="/impressum">Impressum</a>
+        <a class="text-zinc-400 hover:text-teal-300 text-sm transition-colors" href="/datenschutz">Datenschutz</a>
+        <a class="text-zinc-400 hover:text-teal-300 text-sm transition-colors" href="/affiliate-hinweis">Affiliate-Hinweis</a>
+        <a class="text-zinc-400 hover:text-teal-300 text-sm transition-colors" href="/kontakt">Kontakt</a>
+      </div>
+    </div>
+    <p class="text-zinc-500 text-sm">© __YEAR__ __SITE_NAME__ · __SITE_DOMAIN__ · __SITE_TAGLINE__</p>
+  </div>
+</footer>
+
+</body>
+</html>

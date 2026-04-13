@@ -1,0 +1,9 @@
+{
+  "name": "renewed_radar",
+  "display_name": "Renewed Radar",
+  "version": "1.0",
+  "site_domain": "renewedradar.de",
+  "affiliate_tag": "renewedradar-21",
+  "canonical_base": "https://renewedradar.de",
+  "active": true
+}

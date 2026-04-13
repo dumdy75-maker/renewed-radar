@@ -1,0 +1,50 @@
+{
+  "site_name": "RenewedRadar",
+  "site_domain": "renewedradar.de",
+  "affiliate_tag": "renewedradar-21",
+  "tagline": "Precision Sustainability in Tech",
+  "logo_text": "RenewedRadar",
+
+  "colors": {
+    "primary":                    "#00342b",
+    "primary-container":          "#004d40",
+    "primary-fixed":              "#afefdd",
+    "primary-fixed-dim":          "#94d3c1",
+    "on-primary":                 "#ffffff",
+    "on-primary-container":       "#7ebdac",
+    "on-primary-fixed":           "#00201a",
+    "on-primary-fixed-variant":   "#065043",
+    "surface":                    "#f8f9fa",
+    "surface-bright":             "#f8f9fa",
+    "surface-dim":                "#d9dadb",
+    "surface-container-lowest":   "#ffffff",
+    "surface-container-low":      "#f3f4f5",
+    "surface-container":          "#edeeef",
+    "surface-container-highest":  "#e1e3e4",
+    "background":                 "#f8f9fa",
+    "on-background":              "#191c1d",
+    "on-surface":                 "#191c1d",
+    "on-surface-variant":         "#3f4945",
+    "outline":                    "#707975",
+    "outline-variant":            "#bfc9c4",
+    "secondary-container":        "#e2e2e5",
+    "on-secondary-container":     "#636467",
+    "surface-tint":               "#29695b",
+    "on-tertiary":                "#ffffff"
+  },
+
+  "fonts": {
+    "headline": "Manrope",
+    "body":     "Inter",
+    "label":    "Inter"
+  },
+
+  "font_weights": {
+    "headline": "600;700;800",
+    "body":     "400;500;600;700"
+  },
+
+  "categories": [
+    "Laptop", "Smartphone", "Tablet", "Audio", "Wearables", "Smart Home"
+  ]
+}
